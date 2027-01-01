@@ -199,6 +199,7 @@ async function boot() {
   bind(); online(); updateCount();
   try {
     manifest = await loadEngineManifest();
+    el.source.replaceChildren(); el.target.replaceChildren();
     Object.entries(manifest.languages).forEach(([id, info]) => {
       const a = document.createElement('option'); a.value = id; a.textContent = info.name; el.source.append(a);
       const b = document.createElement('option'); b.value = id; b.textContent = info.name; el.target.append(b);
