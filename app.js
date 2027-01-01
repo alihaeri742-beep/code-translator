@@ -12,7 +12,7 @@ const el = {
   swap: $('swapButton'), browse: $('browseButton'), browseFolder: $('browseFolderButton'), progress: $('packProgress'),
   progressBar: $('packProgressBar'), progressText: $('packProgressText'), engines: $('engineCard'),
   sourceBadge: $('sourceBadge'), targetBadge: $('targetBadge'),
-  openStore: $('openLanguageStoreButton'), store: $('languageStoreDialog'), closeStore: $('closeLanguageStoreButton'),
+  openStore: $('openLanguageStoreButton'), downloadSelected: $('downloadSelectedPackButton'), store: $('languageStoreDialog'), closeStore: $('closeLanguageStoreButton'),
   storeSearch: $('storeSearch'), storeSummary: $('storeSummary'), storeList: $('storeEngineList'), storeNotice: $('storeNotice')
 };
 
@@ -44,7 +44,7 @@ function online() {
   el.online.dataset.state = navigator.onLine ? 'online' : 'offline';
   if (manifest) {
     renderPacks();
-    if (el.store.open) renderStorePacks();
+    if (!el.store.hidden) renderStorePacks();
   }
 }
 function detect(text) {
@@ -128,7 +128,7 @@ function renderPacks() {
 async function refreshPacks() {
   states = await getAllPackStates(manifest).catch(() => ({}));
   renderPacks();
-  if (el.store.open) renderStorePacks();
+  if (!el.store.hidden) renderStorePacks();
 }
 function renderStorePacks() {
   if (!manifest || !el.storeList) return;
@@ -216,12 +216,8 @@ function renderStorePacks() {
   });
 }
 async function openStore() {
-  if (!el.store.open) {
-    renderStorePacks();
-    try { el.store.showModal(); }
-    catch { el.store.setAttribute('open', ''); }
-  }
-  el.storeSearch.focus();
+  el.store.hidden = !el.store.hidden;
+  if (!el.store.hidden) { renderStorePacks(); el.storeSearch.focus(); }
 }
 async function installPack(pack, progress, progressBar, progressText) {
   if (installing.has(pack.id)) return;
@@ -508,11 +504,16 @@ function sample() {
 }
 function bind() {
   el.translate.addEventListener('click', run);
-  el.install.addEventListener('click', openStore);
+  el.install?.addEventListener('click', openStore);
   el.openStore.addEventListener('click', openStore);
-  el.closeStore.addEventListener('click', () => el.store.close());
-  el.store.addEventListener('click', event => {
-    if (event.target === el.store) el.store.close();
+  el.closeStore.addEventListener('click', () => { el.store.hidden = true; });
+  el.downloadSelected.addEventListener('click', () => {
+    const from = el.source.value === 'auto' ? detect(el.input.value) : el.source.value;
+    const pack = findPack(from, el.target.value);
+    if (!pack) { say('برای این جفت‌زبان هنوز بستهٔ موتور منتشر نشده است. فهرست بسته‌ها را باز کن.', 'warning'); el.store.hidden = false; renderStorePacks(); return; }
+    const state = states[pack.id] || {};
+    if (state.installed && !state.updateAvailable) { say('این بسته از قبل نصب است و آمادهٔ استفادهٔ آفلاین است.', 'success'); return; }
+    el.store.hidden = false; renderStorePacks();
   });
   el.storeSearch.addEventListener('input', renderStorePacks);
   el.browse.addEventListener('click', () => el.file.click());
