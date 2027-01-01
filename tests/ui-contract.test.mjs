@@ -33,3 +33,13 @@ test('translator never downloads a pack silently when Translate is pressed', () 
 test('unsupported language pairs are reported instead of silently treated as supported', () => {
   assert.match(app, /هنوز موتور قابل دریافت منتشر نشده است/);
 });
+
+test('project file extensions come from the engine manifest', () => {
+  assert.match(app, /function languageForExtension\(extension\)/);
+  assert.match(app, /const from = languageForExtension\(extension\)/);
+});
+
+test('file picker does not block unsupported project file types', () => {
+  assert.match(html, /id="fileInput" type="file" multiple hidden/);
+  assert.doesNotMatch(html, /id="fileInput"[^>]*accept=/);
+});
