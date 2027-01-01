@@ -55,6 +55,23 @@ function detect(text) {
   if (java && !kotlin) return 'java';
   return 'unknown';
 }
+async function detectLanguage(source) {
+  const basic = detect(source);
+  if (basic !== 'unknown') return basic;
+  const installed = await getAllPackStates(manifest).catch(() => ({}));
+  const candidates = new Set();
+  for (const pack of manifest.engines) {
+    if (!installed[pack.id]?.installed) continue;
+    try {
+      const engine = await loadInstalledEngine(pack);
+      const detected = typeof engine.detect === 'function' ? engine.detect(source) : 'unknown';
+      if (pack.languages.includes(detected)) candidates.add(detected);
+    } catch {
+      // A broken optional pack must not crash language detection for the whole app.
+    }
+  }
+  return candidates.size === 1 ? [...candidates][0] : 'unknown';
+}
 function findPack(from, to) {
   if (!from || !to || from === to || !manifest) return null;
   return manifest.engines.find(pack => pack.languages.includes(from) && pack.languages.includes(to)) || null;
@@ -275,6 +292,15 @@ function diagnostics(items) {
 function extFor(lang) {
   return manifest.languages[lang]?.extension || '.txt';
 }
+function languageForExtension(extension) {
+  const wanted = (String(extension || '').startsWith('.') ? String(extension) : '.' + String(extension || '')).toLowerCase();
+  for (const [id, info] of Object.entries(manifest.languages)) {
+    const supported = [info.extension, ...(Array.isArray(info.extensions) ? info.extensions : [])]
+      .filter(Boolean).map(item => item.toLowerCase());
+    if (supported.includes(wanted)) return id;
+  }
+  return null;
+}
 function updateProjectList() {
   el.projectFiles.replaceChildren();
   el.projectFiles.hidden = !project;
@@ -319,13 +345,13 @@ async function importFiles(list) {
       const file = files[0];
       if (file.size > 8 * 1048576) throw new Error('حداکثر اندازهٔ فایل ۸ مگابایت است.');
       const extension = file.name.toLowerCase().split('.').pop();
-      if (['java', 'kt', 'kts', 'txt'].includes(extension) || file.type.startsWith('text/')) {
+      const language = languageForExtension(extension);
+      if (language || extension === 'txt') {
         el.input.value = await file.text();
         project = null;
         projectResult = null;
         el.inputMeta.textContent = file.name;
-        if (extension === 'java') el.source.value = 'java';
-        if (extension === 'kt' || extension === 'kts') el.source.value = 'kotlin';
+        el.source.value = language || 'auto';
       } else {
         project = [{ path: file.name, bytes: new Uint8Array(await file.arrayBuffer()) }];
       }
@@ -373,7 +399,7 @@ function showTranslationResult(result, from, to) {
 async function runSingle() {
   const source = el.input.value;
   if (!source.trim()) throw new Error('ابتدا کد را وارد کن یا یک فایل انتخاب کن.');
-  const from = el.source.value === 'auto' ? detect(source) : el.source.value;
+  const from = el.source.value === 'auto' ? await detectLanguage(source) : el.source.value;
   if (from === 'unknown') throw new Error('تشخیص خودکار فقط Java و Kotlin را می‌شناسد. زبان مبدأ را دستی انتخاب کن یا بستهٔ موتور آن زبان را به پروژه اضافه کن.');
   if (!manifest.languages[from] || !manifest.languages[el.target.value]) throw new Error('زبان انتخاب‌شده در فهرست معتبر نیست.');
   const result = await translateOne(source, from, el.target.value);
@@ -388,7 +414,7 @@ async function runProject() {
   for (const file of project) {
     const path = file.path;
     const extension = path.toLowerCase().split('.').pop();
-    const from = extension === 'java' ? 'java' : (extension === 'kt' || extension === 'kts') ? 'kotlin' : null;
+    const from = languageForExtension(extension);
     if (!from) {
       outputFiles.push(file);
       continue;
