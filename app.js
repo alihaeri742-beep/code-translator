@@ -226,8 +226,8 @@ async function installPack(pack, progress, progressBar, progressText) {
     return;
   }
   installing.add(pack.id);
-  progress.hidden = false;
-  progressText.textContent = 'شروع دریافت…';
+  if (progress) progress.hidden = false;
+  if (progressText) progressText.textContent = 'شروع دریافت…';
   try {
     await installEnginePack(pack, p => {
       if (p.percent !== null) {
@@ -513,7 +513,7 @@ function bind() {
     if (!pack) { say('برای این جفت‌زبان هنوز بستهٔ موتور منتشر نشده است. فهرست بسته‌ها را باز کن.', 'warning'); el.store.hidden = false; renderStorePacks(); return; }
     const state = states[pack.id] || {};
     if (state.installed && !state.updateAvailable) { say('این بسته از قبل نصب است و آمادهٔ استفادهٔ آفلاین است.', 'success'); return; }
-    el.store.hidden = false; renderStorePacks();
+    installPack(pack, null, null, null);
   });
   el.storeSearch.addEventListener('input', renderStorePacks);
   el.browse.addEventListener('click', () => el.file.click());
