@@ -1,58 +1,117 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><meta name="description" content="Universal programming language translator — Java and Kotlin starter workspace.">
-<title>Code Translator</title>
-<style>
-:root{color-scheme:dark;--bg:#080e19;--panel:#101a2a;--panel2:#0c1523;--line:#23334b;--muted:#91a2ba;--text:#eef4ff;--blue:#4285f4;--cyan:#61d5ed;--green:#61d6a6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#17345b 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#091321cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(16px)}
-.brand{display:flex;gap:11px;align-items:center;font-weight:750;font-size:18px;direction:ltr}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4388ff,#54d4e9);display:grid;place-items:center;color:#061326;font-weight:900}
-.header-note{color:var(--muted);font-size:12px}.wrap{max-width:1320px;margin:auto;padding:34px 22px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.intro h1{font-size:clamp(25px,4vw,36px);margin:0 0 7px;letter-spacing:-.7px}.intro p{color:var(--muted);margin:0}.pill{border:1px solid #2a4566;color:#a9caff;background:#10233b;border-radius:99px;padding:6px 12px;font-size:12px;white-space:nowrap}
-.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.select-wrap{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 12px;color:var(--muted)}select{background:transparent;color:var(--text);border:0;outline:0;font:inherit;min-width:90px}option{background:#101a2a}.swap{border:1px solid var(--line);background:#14243a;color:#b9d8ff;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer}
-.workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px}.editor{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);min-width:0}.editor-head{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);background:#111e30}.editor-head strong{font-size:13px}.editor-head span{font-size:11px;color:var(--muted)}textarea{display:block;width:100%;height:410px;resize:vertical;border:0;outline:0;background:var(--panel2);color:#dbe8fa;padding:18px;direction:ltr;text-align:left;font:13px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}textarea::placeholder{color:#60738d}.editor-foot{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#17263a;color:var(--text);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.btn:hover{border-color:#4a79b5}.btn.primary{background:linear-gradient(135deg,#3478ed,#2764d4);border-color:#4388ff;color:white;font-weight:700}.btn:disabled{opacity:.5;cursor:not-allowed}.main-action{display:flex;justify-content:center;margin:16px 0 22px}.main-action .btn{min-width:190px;padding:11px 20px}.notice{border:1px solid #28415e;background:#0e1b2b;border-radius:13px;padding:13px 16px;color:#aebed2;font-size:12px}.notice b{color:#e5efff}.status{margin-top:13px;min-height:20px;color:var(--green);font-size:12px}.bottom{margin-top:30px;color:#73869f;font-size:11px;text-align:center}
-@media(max-width:760px){header{padding:0 15px}.header-note{display:none}.wrap{padding:24px 13px}.intro{align-items:start;flex-direction:column}.workspace{grid-template-columns:1fr}textarea{height:290px}.pill{white-space:normal}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081321">
+  <meta name="description" content="محیط ترجمهٔ کد با موتورهای زبان قابل دریافت و پشتیبانی آفلاین.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Code Translator — Offline Language Engines</title>
 </head>
 <body>
-<header><div class="brand"><div class="mark">CT</div><span>CODE TRANSLATOR</span></div><div class="header-note">Developer workspace · Java ↔ Kotlin</div></header>
-<main class="wrap">
-<section class="intro"><div><h1>کد را به زبان دیگر منتقل کن.</h1><p>محیطی برای تبدیل کد، بررسی خروجی و توسعهٔ پشتیبانی زبان‌ها.</p></div><div class="pill">نسخهٔ آغازین · Java / Kotlin</div></section>
-<div class="toolbar">
-<label class="select-wrap">زبان مبدأ <select id="source"><option value="auto">تشخیص خودکار</option><option value="java">Java</option><option value="kotlin">Kotlin</option></select></label>
-<button class="swap" id="swap" title="جابجایی زبان‌ها">⇄</button>
-<label class="select-wrap">زبان مقصد <select id="target"><option value="kotlin">Kotlin</option><option value="java">Java</option></select></label>
-<button class="btn" id="fileBtn">افزودن فایل</button><input id="fileInput" type="file" accept=".java,.kt,.txt,.zip" hidden>
-</div>
-<section class="workspace">
-<div class="editor"><div class="editor-head"><strong>کد ورودی</strong><span id="sourceLabel">Auto detect</span></div><textarea id="input" spellcheck="false" placeholder="// Paste your Java or Kotlin code here..."></textarea><div class="editor-foot"><span id="inputCount">0 کاراکتر</span><div class="actions"><button class="btn" id="clear">پاک‌کردن</button><button class="btn" id="sample">نمونه کد</button></div></div></div>
-<div class="editor"><div class="editor-head"><strong>خروجی تبدیل</strong><span id="targetLabel">Kotlin</span></div><textarea id="output" spellcheck="false" placeholder="// Translated code will appear here..." readonly></textarea><div class="editor-foot"><span id="outputCount">آمادهٔ تبدیل</span><div class="actions"><button class="btn" id="copy">کپی خروجی</button><button class="btn" id="download">دانلود</button></div></div></div>
-</section>
-<div class="main-action"><button class="btn primary" id="translate">⇄ &nbsp; تبدیل کد</button></div>
-<div class="notice"><b>دربارهٔ دقت تبدیل:</b> این نسخه، رابط اولیه و تبدیل‌گر آزمایشی برای ساختارهای ساده است؛ هنوز تبدیل کامل پروژه‌های بزرگ، وابستگی‌ها، فریم‌ورک‌ها و همهٔ ویژگی‌های دو زبان را تضمین نمی‌کند. برای تبدیل حرفه‌ای، موتور تحلیل نحوی و اعتبارسنجی کامپایلر به‌صورت مرحله‌ای اضافه خواهد شد.</div>
-<div class="status" id="status" role="status"></div>
-<div class="bottom">CODE TRANSLATOR · Built to grow · No code is uploaded by this starter page.</div>
-</main>
-<script>
-const $=id=>document.getElementById(id), input=$('input'), output=$('output');
-function detect(s){if(/\bfun\s+\w+|\bval\s+\w+|\bvar\s+\w+\s*[:=]|:\s*(String|Int|Boolean)\b/.test(s))return 'kotlin';if(/\bpublic\s+class\b|\bSystem\.out\b|\bpublic\s+static\s+void\s+main\b|\bnew\s+[A-Z]\w*\s*\(/.test(s))return 'java';return 'unknown'}
-function javaToKotlin(s){let notes=[];let o=s;
-o=o.replace(/public\s+static\s+void\s+main\s*\(\s*String\[\]\s+(\w+)\s*\)/g,'fun main($1: Array<String>)');
-o=o.replace(/System\.out\.println\(/g,'println(').replace(/System\.out\.print\(/g,'print(');
-o=o.replace(/\bpublic\s+class\s+(\w+)/g,'class $1').replace(/\bpublic\s+static\s+final\b/g,'const val').replace(/\bfinal\s+/g,'val ').replace(/\bString\s+(\w+)\s*=\s*("[^"]*")\s*;/g,'val $1: String = $2').replace(/\bint\s+(\w+)\s*=\s*(-?\d+)\s*;/g,'var $1: Int = $2').replace(/\bboolean\s+(\w+)\s*=\s*(true|false)\s*;/g,'var $1: Boolean = $2').replace(/\bString\s+(\w+)\s*;/g,'var $1: String? = null').replace(/\bint\s+(\w+)\s*;/g,'var $1: Int = 0').replace(/;\s*$/gm,'');
-if(/\btry\s*\{|\bcatch\s*\(/.test(o))notes.push('ساختار try/catch نیازمند بازبینی دستی است.');
-if(/\binterface\b|\bextends\b|\bimplements\b/.test(o))notes.push('وراثت یا interface ممکن است به بازنویسی نیاز داشته باشد.');
-if(/\bimport\s+/.test(o))notes.push('سازگاری package و importها بررسی شود.');
-return {code:o,notes}}
-function kotlinToJava(s){let notes=[];let o=s;
-o=o.replace(/fun\s+main\s*\(\s*\w+\s*:\s*Array<String>\s*\)/g,'public static void main(String[] args)').replace(/fun\s+main\s*\(\s*\)/g,'public static void main(String[] args)').replace(/println\(/g,'System.out.println(').replace(/print\(/g,'System.out.print(');
-o=o.replace(/\bval\s+(\w+)\s*:\s*String\s*=\s*("[^"]*")/g,'final String $1 = $2;').replace(/\bvar\s+(\w+)\s*:\s*String\s*=\s*("[^"]*")/g,'String $1 = $2;').replace(/\bval\s+(\w+)\s*:\s*Int\s*=\s*(-?\d+)/g,'final int $1 = $2;').replace(/\bvar\s+(\w+)\s*:\s*Int\s*=\s*(-?\d+)/g,'int $1 = $2;').replace(/\bval\s+(\w+)\s*=\s*("[^"]*")/g,'final String $1 = $2;').replace(/\bvar\s+(\w+)\s*=\s*("[^"]*")/g,'String $1 = $2;').replace(/\bval\s+(\w+)\s*=\s*(-?\d+)/g,'final int $1 = $2;').replace(/\bvar\s+(\w+)\s*=\s*(-?\d+)/g,'int $1 = $2;').replace(/\bclass\s+(\w+)/g,'public class $1');
-if(/\?\.|\?:|\blet\s*\{|\bapply\s*\{|\bwhen\s*\(/.test(o))notes.push('ویژگی‌های اختصاصی Kotlin نیازمند تبدیل دقیق‌تر هستند.');
-if(/\bdata\s+class\b|\bobject\s+/.test(o))notes.push('data class یا object معادل مستقیم ساده‌ای در Java ندارد.');
-if(/\bimport\s+/.test(o))notes.push('سازگاری package و importها بررسی شود.');
-return {code:o,notes}}
-function run(){const s=input.value.trim();if(!s){$('status').textContent='ابتدا کد ورودی را وارد کن.';return}let from=$('source').value; if(from==='auto')from=detect(s);if(from==='unknown'){$('status').textContent='زبان ورودی تشخیص داده نشد؛ زبان مبدأ را دستی انتخاب کن.';return}const to=$('target').value;if(from===to){output.value=s;$('status').textContent='زبان مبدأ و مقصد یکسان هستند.';return}const r=from==='java'?javaToKotlin(s):kotlinToJava(s);output.value=r.code;$('status').textContent='تبدیل آزمایشی انجام شد.'+(r.notes.length?' نکته‌ها: '+r.notes.join(' '):' حتماً خروجی را بررسی و کامپایل کن.');$('sourceLabel').textContent=from.toUpperCase();$('targetLabel').textContent=to.toUpperCase();$('outputCount').textContent=output.value.length+' کاراکتر'}
-input.addEventListener('input',()=>{$('inputCount').textContent=input.value.length+' کاراکتر'});$('translate').onclick=run;$('clear').onclick=()=>{input.value='';output.value='';$('status').textContent='';$('inputCount').textContent='0 کاراکتر';$('outputCount').textContent='آمادهٔ تبدیل'};$('sample').onclick=()=>{input.value='public class Hello {\n    public static void main(String[] args) {\n        String message = "Hello, world!";\n        System.out.println(message);\n    }\n}';$('source').value='java';$('target').value='kotlin';$('inputCount').textContent=input.value.length+' کاراکتر'};$('swap').onclick=()=>{let t=$('target').value;$('target').value=$('source').value==='java'?'java':'kotlin';$('source').value=t;$('sourceLabel').textContent=$('source').value.toUpperCase();$('targetLabel').textContent=$('target').value.toUpperCase()};$('copy').onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);$('status').textContent='خروجی کپی شد.'}catch(e){output.select();document.execCommand('copy');$('status').textContent='خروجی کپی شد.'}};$('download').onclick=()=>{if(!output.value)return;let ext=$('target').value==='java'?'java':'kt',blob=new Blob([output.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='translated.'+ext;a.click();URL.revokeObjectURL(a.href)};$('fileBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){$('status').textContent='در نسخهٔ فعلی، فایل متنی حداکثر ۲ مگابایت باشد.';return}if(f.name.toLowerCase().endsWith('.zip')){$('status').textContent='پشتیبانی از ZIP و ساختار پروژه در مرحلهٔ بعد اضافه می‌شود.';return}input.value=await f.text();$('inputCount').textContent=input.value.length+' کاراکتر';if(f.name.endsWith('.java'))$('source').value='java';if(f.name.endsWith('.kt'))$('source').value='kotlin';$('status').textContent='فایل بارگذاری شد؛ برای تبدیل دکمه را بزن.'};
-</script>
-</body></html>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Code Translator home">
+        <span class="brand-mark">CT</span>
+        <span class="brand-copy"><strong>CODE TRANSLATOR</strong><small>LANGUAGE ENGINE WORKSPACE</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="engine-indicator"><i></i> افزونه‌ای و قابل توسعه</span>
+        <span id="onlineStatus" class="connection-badge" data-state="online">آنلاین</span>
+      </div>
+    </header>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> محیط توسعهٔ چندزبانه</div>
+          <h1>کد را منتقل کن؛ <em>ساختار پروژه را نگه دار.</em></h1>
+          <p>موتورهای زبان را یک‌بار دریافت کن، روی دستگاه نگه دار و بعداً حتی بدون اینترنت از آن‌ها استفاده کن.</p>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>01</strong><span>دریافت موتور</span></div>
+          <div><strong>02</strong><span>ذخیرهٔ محلی</span></div>
+          <div><strong>03</strong><span>اجرای آفلاین</span></div>
+        </div>
+      </section>
+      <section class="control-strip panel">
+        <div class="language-control">
+          <label for="sourceLanguage">زبان مبدأ</label>
+          <select id="sourceLanguage"><option value="auto">تشخیص خودکار</option><option value="java">Java</option><option value="kotlin">Kotlin</option></select>
+        </div>
+        <button id="swapButton" class="swap-button" type="button" title="جابجایی زبان‌ها" aria-label="جابجایی زبان‌ها">⇄</button>
+        <div class="language-control">
+          <label for="targetLanguage">زبان مقصد</label>
+          <select id="targetLanguage"><option value="kotlin">Kotlin</option><option value="java">Java</option></select>
+        </div>
+        <div class="strip-divider"></div>
+        <button id="browseButton" class="soft-button" type="button"><span>＋</span> افزودن فایل</button>
+        <button id="browseFolderButton" class="soft-button" type="button"><span>▱</span> افزودن پوشه</button>
+        <input id="fileInput" type="file" accept=".java,.kt,.kts,.txt,.zip,.json,.xml,.gradle,.properties" multiple hidden>
+        <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+      </section>
+      <section class="workspace-grid">
+        <article class="editor-panel panel">
+          <div class="editor-heading">
+            <div><span class="panel-kicker">SOURCE</span><h2>کد ورودی</h2></div>
+            <span id="sourceBadge" class="language-badge">تشخیص خودکار</span>
+          </div>
+          <textarea id="sourceCode" class="code-area" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="// کد Java یا Kotlin را اینجا قرار بده…"></textarea>
+          <div class="editor-footer"><span id="inputMeta">ورودی خالی</span><span id="inputCount">۰ نویسه</span></div>
+          <div class="editor-actions">
+            <button id="clearButton" class="text-button" type="button">پاک‌کردن</button>
+            <button id="sampleButton" class="text-button" type="button">بارگذاری نمونه</button>
+          </div>
+        </article>
+        <article class="editor-panel panel output-panel">
+          <div class="editor-heading">
+            <div><span class="panel-kicker">OUTPUT</span><h2>خروجی تبدیل</h2></div>
+            <span id="targetBadge" class="language-badge target">Kotlin</span>
+          </div>
+          <textarea id="outputCode" class="code-area" spellcheck="false" readonly placeholder="خروجی پس از اجرای تبدیل اینجا نمایش داده می‌شود…"></textarea>
+          <div class="editor-footer"><span id="outputMeta">منتظر تبدیل</span><span id="outputCount">۰ نویسه</span></div>
+          <div class="editor-actions output-actions">
+            <button id="copyButton" class="text-button" type="button">کپی خروجی</button>
+            <button id="downloadButton" class="text-button" type="button">دانلود خروجی ↓</button>
+          </div>
+        </article>
+      </section>
+      <div class="run-row">
+        <div class="run-hint"><span class="pulse-dot"></span><span>پردازش در مرورگر انجام می‌شود؛ کد برای ترجمه به سرور ارسال نمی‌شود.</span></div>
+        <button id="translateButton" class="run-button" type="button"><span>⇄</span> اجرای تبدیل</button>
+      </div>
+      <section id="diagnostics" class="diagnostics panel" hidden>
+        <div class="section-heading"><div><span class="panel-kicker">REVIEW</span><h2>گزارش و موارد نیازمند بررسی</h2></div><span class="review-label">بازبینی خروجی ضروری است</span></div>
+        <ul id="diagnosticsList"></ul>
+      </section>
+      <section class="lower-grid">
+        <article class="engine-panel panel">
+          <div class="section-heading"><div><span class="panel-kicker">ENGINE STORE</span><h2>موتورهای زبان</h2></div><span class="store-chip">ذخیرهٔ محلی</span></div>
+          <div id="engineCard" class="engine-list"><div class="pack-row"><div class="pack-main"><strong>در حال بررسی بسته‌ها…</strong><span>فهرست موتورهای زبان بارگذاری می‌شود.</span></div></div></div>
+          <div class="engine-install-row">
+            <div class="engine-install-copy"><strong id="packStatus">در حال بررسی وضعیت موتور</strong><span id="packVersion">—</span></div>
+            <button id="installButton" class="install-button" type="button" disabled>دریافت موتور</button>
+          </div>
+          <div id="packProgress" class="progress-wrap" hidden><div class="progress-track"><span id="packProgressBar"></span></div><small id="packProgressText">۰٪</small></div>
+          <p class="engine-footnote">پس از دریافت، فایل JavaScript موتور در حافظهٔ محلی مرورگر ذخیره می‌شود. برای نخستین دریافت هر موتور به اینترنت نیاز است.</p>
+        </article>
+        <article class="project-panel panel">
+          <div class="section-heading"><div><span class="panel-kicker">PROJECT MODE</span><h2>پردازش پروژه</h2></div><span class="folder-icon">▱</span></div>
+          <p class="project-desc">فایل ZIP یا یک پوشهٔ کامل را انتخاب کن. فایل‌های Java/Kotlin پردازش می‌شوند و فایل‌های غیرکدی در خروجی حفظ می‌شوند.</p>
+          <div class="project-summary"><span>فایل‌های انتخاب‌شده</span><strong id="projectName">بدون پروژه</strong></div>
+          <ul id="projectFiles" class="project-files" hidden></ul>
+          <div class="project-limits"><span>حداکثر ۲۵۰ فایل</span><span>حداکثر ۲۴ مگابایت</span><span>ZIP معمولی و بدون رمز</span></div>
+        </article>
+      </section>
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite">آماده‌سازی برنامه…</div>
+      <section class="notice-panel">
+        <div class="notice-icon">i</div>
+        <div><strong>دربارهٔ دقت تبدیل</strong><p>بستهٔ فعلی یک موتور آغازین برای الگوهای رایج Java و Kotlin است، نه جایگزین کامپایلر رسمی. ساختارهای پیچیده، کتابخانه‌ها، فریم‌ورک‌ها، nullability، generics و تنظیمات Build ممکن است به اصلاح دستی نیاز داشته باشند. قبل از استفادهٔ واقعی، پروژهٔ خروجی را با ابزارهای رسمی زبان مقصد بررسی و کامپایل کن.</p></div>
+      </section>
+      <footer class="footer"><span>CODE TRANSLATOR</span><span>Offline-ready · Extensible engine packs · Browser-side processing</span></footer>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
