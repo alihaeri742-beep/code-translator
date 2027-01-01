@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#081321">
+  <meta name="theme-color" content="#f5f8fc">
   <meta name="description" content="محیط تبدیل کد با بسته‌های موتور قابل دریافت و استفادهٔ آفلاین.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
         <span class="brand-copy"><strong>CODE TRANSLATOR</strong><small>LANGUAGE ENGINE WORKSPACE</small></span>
       </a>
       <div class="topbar-right">
-        <button id="openLanguageStoreButton" class="store-open-button" type="button">⇩ دریافت زبان‌ها</button>
+        
         <span class="engine-indicator"><i></i> افزونه‌ای و قابل توسعه</span>
         <span id="onlineStatus" class="connection-badge" data-state="online">آنلاین</span>
       </div>
@@ -39,12 +39,12 @@
       <section class="control-strip panel">
         <div class="language-control">
           <label for="sourceLanguage">زبان مبدأ</label>
-          <select id="sourceLanguage"><option value="auto">تشخیص خودکار</option></select>
+          <select id="sourceLanguage"><option value="auto">تشخیص خودکار</option></select><button id="openLanguageStoreButton" class="inline-pack-button" type="button">＋ بسته‌ها</button>
         </div>
         <button id="swapButton" class="swap-button" type="button" title="جابجایی زبان‌ها" aria-label="جابجایی زبان‌ها">⇄</button>
         <div class="language-control">
           <label for="targetLanguage">زبان مقصد</label>
-          <select id="targetLanguage"></select>
+          <select id="targetLanguage"></select><button id="downloadSelectedPackButton" class="inline-pack-button primary" type="button">دانلود موتور</button>
         </div>
         <div class="strip-divider"></div>
         <button id="browseButton" class="soft-button" type="button"><span>＋</span> افزودن فایل</button>
@@ -86,25 +86,6 @@
         <div class="section-heading"><div><span class="panel-kicker">REVIEW</span><h2>گزارش و موارد نیازمند بررسی</h2></div><span class="review-label">بازبینی خروجی ضروری است</span></div>
         <ul id="diagnosticsList"></ul>
       </section>
-      <section class="lower-grid">
-        <article class="engine-panel panel">
-          <div class="section-heading"><div><span class="panel-kicker">ENGINE STORE</span><h2>وضعیت بسته‌های زبان</h2></div><span class="store-chip">ذخیرهٔ محلی</span></div>
-          <div id="engineCard" class="engine-list"><div class="pack-row"><div class="pack-main"><strong>در حال بررسی بسته‌ها…</strong><span>فهرست موتورهای زبان بارگذاری می‌شود.</span></div></div></div>
-          <div class="engine-install-row">
-            <div class="engine-install-copy"><strong id="packStatus">در حال بررسی وضعیت موتور</strong><span id="packVersion">—</span></div>
-            <button id="installButton" class="install-button" type="button">بازکردن مدیریت زبان‌ها</button>
-          </div>
-          <div id="packProgress" class="progress-wrap" hidden><div class="progress-track"><span id="packProgressBar"></span></div><small id="packProgressText">۰٪</small></div>
-          <p class="engine-footnote">بسته‌ها فقط پس از انتخاب کاربر دریافت می‌شوند. هر بسته پس از بررسی SHA-256 در حافظهٔ محلی مرورگر ذخیره می‌شود.</p>
-        </article>
-        <article class="project-panel panel">
-          <div class="section-heading"><div><span class="panel-kicker">PROJECT MODE</span><h2>پردازش پروژه</h2></div><span class="folder-icon">▱</span></div>
-          <p class="project-desc">فایل ZIP یا یک پوشهٔ کامل را انتخاب کن. فایل‌های دارای موتور پشتیبانی‌شده تبدیل می‌شوند و بقیهٔ فایل‌ها در خروجی حفظ می‌شوند.</p>
-          <div class="project-summary"><span>فایل‌های انتخاب‌شده</span><strong id="projectName">بدون پروژه</strong></div>
-          <ul id="projectFiles" class="project-files" hidden></ul>
-          <div class="project-limits"><span>حداکثر ۲۵۰ فایل</span><span>حداکثر ۲۴ مگابایت</span><span>ZIP بدون رمز</span></div>
-        </article>
-      </section>
       <div id="statusMessage" class="status-message" role="status" aria-live="polite">آماده‌سازی برنامه…</div>
       <section class="notice-panel">
         <div class="notice-icon">i</div>
@@ -114,26 +95,14 @@
     </main>
   </div>
 
-  <dialog id="languageStoreDialog" class="language-store-dialog" aria-labelledby="storeTitle">
+  <section id="languageStoreDialog" class="inline-store panel" hidden aria-labelledby="storeTitle">
     <div class="store-dialog-inner">
-      <header class="store-dialog-header">
-        <div>
-          <span class="panel-kicker">LANGUAGE PACKS</span>
-          <h2 id="storeTitle">دانلود زبان‌ها</h2>
-          <p>بستهٔ زبان را انتخاب کن؛ یک‌بار دریافت می‌شود و روی همین مرورگر می‌ماند.</p>
-        </div>
-        <button id="closeLanguageStoreButton" class="store-close-button" type="button" aria-label="بستن پنجره">×</button>
-      </header>
-      <div class="store-toolbar">
-        <input id="storeSearch" type="search" placeholder="جست‌وجوی زبان یا بسته…" autocomplete="off">
-        <span id="storeSummary">در حال بارگذاری فهرست بسته‌ها…</span>
-      </div>
-      <div id="storeEngineList" class="store-engine-list">
-        <div class="store-empty">در حال بارگذاری فهرست بسته‌ها…</div>
-      </div>
-      <div id="storeNotice" class="store-notice">بسته‌های نصب‌شده روی همین مرورگر قابل استفاده‌اند. برای دریافت یا به‌روزرسانی، اتصال اینترنت لازم است.</div>
+      <header class="store-dialog-header"><div><span class="panel-kicker">ENGINE REGISTRY</span><h2 id="storeTitle">بسته‌های قابل نصب</h2><p>بستهٔ موتور را دریافت کن؛ پس از نصب، روی همین مرورگر آفلاین در دسترس می‌ماند.</p></div><button id="closeLanguageStoreButton" class="store-close-button" type="button" aria-label="بستن">×</button></header>
+      <div class="store-toolbar"><input id="storeSearch" type="search" placeholder="جست‌وجوی زبان یا بسته…" autocomplete="off"><span id="storeSummary">در حال بارگذاری…</span></div>
+      <div id="storeEngineList" class="store-engine-list"><div class="store-empty">در حال بارگذاری فهرست بسته‌ها…</div></div>
+      <div id="storeNotice" class="store-notice">فقط بسته‌هایی نمایش داده می‌شوند که موتور واقعی آن‌ها به پروژه اضافه شده باشد.</div>
     </div>
-  </dialog>
+  </section>
 
   <script type="module" src="./app.js"></script>
 </body>
