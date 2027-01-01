@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'code-translator-shell-v2';
+const SHELL_CACHE = 'code-translator-shell-v3';
 const SHELL_FILES = [
   './', './index.html', './styles.css', './app.js', './engine-manager.js', './zip.js',
   './engines/manifest.json', './manifest.webmanifest', './icons/icon.svg'
@@ -27,7 +27,8 @@ self.addEventListener('fetch', event => {
     if (cached) return cached;
     return fetch(request).then(response => {
       if (response.ok && /\.(js|css|json|svg|webmanifest)$/.test(url.pathname)) {
-        const copy = response.clone(); caches.open(SHELL_CACHE).then(cache => cache.put(request, copy));
+        const copy = response.clone();
+        caches.open(SHELL_CACHE).then(cache => cache.put(request, copy));
       }
       return response;
     });
