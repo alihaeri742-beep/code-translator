@@ -215,7 +215,6 @@ async function installPack(pack, progress, progressBar, progressText) {
   installing.add(pack.id);
   progress.hidden = false;
   progressText.textContent = 'شروع دریافت…';
-  renderStorePacks();
   try {
     await installEnginePack(pack, p => {
       if (p.percent !== null) {
@@ -424,7 +423,7 @@ async function runProject() {
   el.output.value = firstOutput;
   el.outputMeta.textContent = converted.toLocaleString('fa-IR') + ' فایل تبدیل‌شده · ' + outputFiles.length.toLocaleString('fa-IR') + ' فایل در ZIP';
   diagnostics(notes);
-  if (converted > 0) say('پردازش پروژه تمام شد. فایل‌های غیرکدی و فایل‌های ناموفق بدون حذف حفظ شدند؛ گزارش را بررسی کن.', notes.some(item => item.severity === 'error' || item.severity === 'warning') ? 'warning' : 'success');
+  if (converted > 0) say('پردازش پروژه تمام شد. فایل‌های غیرکدی و فایل‌های ناموفق بدون حذف حفظ شدند؛ گزارش را بررسی کن.', notes.some(item => item.severity === 'error' || item.severity === 'warning' || item.code === 'PARTIAL_TRANSLATION') ? 'warning' : 'success');
   else if (notes.length) say('هیچ فایل کدی تبدیل نشد؛ فایل‌های انتخابی در ZIP حفظ شدند. گزارش را بررسی کن.', 'warning');
   else say('پروژه آماده است؛ فایل‌های غیرکدی بدون تغییر در خروجی حفظ شدند.', 'success');
 }
