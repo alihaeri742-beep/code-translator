@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#081321">
-  <meta name="description" content="محیط ترجمهٔ کد با موتورهای زبان قابل دریافت و پشتیبانی آفلاین.">
+  <meta name="description" content="محیط تبدیل کد با بسته‌های موتور قابل دریافت و استفادهٔ آفلاین.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <title>Code Translator — Offline Language Engines</title>
+  <title>Code Translator — Language Packs</title>
 </head>
 <body>
   <div class="app-shell">
@@ -18,6 +18,7 @@
         <span class="brand-copy"><strong>CODE TRANSLATOR</strong><small>LANGUAGE ENGINE WORKSPACE</small></span>
       </a>
       <div class="topbar-right">
+        <button id="openLanguageStoreButton" class="store-open-button" type="button">⇩ دریافت زبان‌ها</button>
         <span class="engine-indicator"><i></i> افزونه‌ای و قابل توسعه</span>
         <span id="onlineStatus" class="connection-badge" data-state="online">آنلاین</span>
       </div>
@@ -27,27 +28,27 @@
         <div class="hero-copy">
           <div class="eyebrow"><span></span> محیط توسعهٔ چندزبانه</div>
           <h1>کد را منتقل کن؛ <em>ساختار پروژه را نگه دار.</em></h1>
-          <p>موتورهای زبان را یک‌بار دریافت کن، روی دستگاه نگه دار و بعداً حتی بدون اینترنت از آن‌ها استفاده کن.</p>
+          <p>بستهٔ موتور هر جفت‌زبان را یک‌بار دریافت کن، روی دستگاه نگه دار و بعداً بدون اینترنت از آن استفاده کن.</p>
         </div>
         <div class="hero-metrics">
-          <div><strong>01</strong><span>دریافت موتور</span></div>
-          <div><strong>02</strong><span>ذخیرهٔ محلی</span></div>
-          <div><strong>03</strong><span>اجرای آفلاین</span></div>
+          <div><strong>01</strong><span>انتخاب زبان</span></div>
+          <div><strong>02</strong><span>دریافت بسته</span></div>
+          <div><strong>03</strong><span>تبدیل آفلاین</span></div>
         </div>
       </section>
       <section class="control-strip panel">
         <div class="language-control">
           <label for="sourceLanguage">زبان مبدأ</label>
-          <select id="sourceLanguage"><option value="auto">تشخیص خودکار</option><option value="java">Java</option><option value="kotlin">Kotlin</option></select>
+          <select id="sourceLanguage"><option value="auto">تشخیص خودکار</option></select>
         </div>
         <button id="swapButton" class="swap-button" type="button" title="جابجایی زبان‌ها" aria-label="جابجایی زبان‌ها">⇄</button>
         <div class="language-control">
           <label for="targetLanguage">زبان مقصد</label>
-          <select id="targetLanguage"><option value="kotlin">Kotlin</option><option value="java">Java</option></select>
+          <select id="targetLanguage"></select>
         </div>
         <div class="strip-divider"></div>
         <button id="browseButton" class="soft-button" type="button"><span>＋</span> افزودن فایل</button>
-        <button id="browseFolderButton" class="soft-button" type="button"><span>▱</span> افزودن پوشه</button>
+        <button id="browseFolderButton" class="soft-button" type="button"><span>▱</span> افزودن پوشه یا ZIP</button>
         <input id="fileInput" type="file" accept=".java,.kt,.kts,.txt,.zip,.json,.xml,.gradle,.properties" multiple hidden>
         <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
       </section>
@@ -78,7 +79,7 @@
         </article>
       </section>
       <div class="run-row">
-        <div class="run-hint"><span class="pulse-dot"></span><span>پردازش در مرورگر انجام می‌شود؛ کد برای ترجمه به سرور ارسال نمی‌شود.</span></div>
+        <div class="run-hint"><span class="pulse-dot"></span><span>کد در مرورگر پردازش می‌شود؛ موتور تا زمانی که خودت دریافت نکنی دانلود نمی‌شود.</span></div>
         <button id="translateButton" class="run-button" type="button"><span>⇄</span> اجرای تبدیل</button>
       </div>
       <section id="diagnostics" class="diagnostics panel" hidden>
@@ -87,31 +88,53 @@
       </section>
       <section class="lower-grid">
         <article class="engine-panel panel">
-          <div class="section-heading"><div><span class="panel-kicker">ENGINE STORE</span><h2>موتورهای زبان</h2></div><span class="store-chip">ذخیرهٔ محلی</span></div>
+          <div class="section-heading"><div><span class="panel-kicker">ENGINE STORE</span><h2>وضعیت بسته‌های زبان</h2></div><span class="store-chip">ذخیرهٔ محلی</span></div>
           <div id="engineCard" class="engine-list"><div class="pack-row"><div class="pack-main"><strong>در حال بررسی بسته‌ها…</strong><span>فهرست موتورهای زبان بارگذاری می‌شود.</span></div></div></div>
           <div class="engine-install-row">
             <div class="engine-install-copy"><strong id="packStatus">در حال بررسی وضعیت موتور</strong><span id="packVersion">—</span></div>
-            <button id="installButton" class="install-button" type="button" disabled>دریافت موتور</button>
+            <button id="installButton" class="install-button" type="button">بازکردن مدیریت زبان‌ها</button>
           </div>
           <div id="packProgress" class="progress-wrap" hidden><div class="progress-track"><span id="packProgressBar"></span></div><small id="packProgressText">۰٪</small></div>
-          <p class="engine-footnote">پس از دریافت، فایل JavaScript موتور در حافظهٔ محلی مرورگر ذخیره می‌شود. برای نخستین دریافت هر موتور به اینترنت نیاز است.</p>
+          <p class="engine-footnote">بسته‌ها فقط پس از انتخاب کاربر دریافت می‌شوند. هر بسته پس از بررسی SHA-256 در حافظهٔ محلی مرورگر ذخیره می‌شود.</p>
         </article>
         <article class="project-panel panel">
           <div class="section-heading"><div><span class="panel-kicker">PROJECT MODE</span><h2>پردازش پروژه</h2></div><span class="folder-icon">▱</span></div>
-          <p class="project-desc">فایل ZIP یا یک پوشهٔ کامل را انتخاب کن. فایل‌های Java/Kotlin پردازش می‌شوند و فایل‌های غیرکدی در خروجی حفظ می‌شوند.</p>
+          <p class="project-desc">فایل ZIP یا یک پوشهٔ کامل را انتخاب کن. فایل‌های دارای موتور پشتیبانی‌شده تبدیل می‌شوند و بقیهٔ فایل‌ها در خروجی حفظ می‌شوند.</p>
           <div class="project-summary"><span>فایل‌های انتخاب‌شده</span><strong id="projectName">بدون پروژه</strong></div>
           <ul id="projectFiles" class="project-files" hidden></ul>
-          <div class="project-limits"><span>حداکثر ۲۵۰ فایل</span><span>حداکثر ۲۴ مگابایت</span><span>ZIP معمولی و بدون رمز</span></div>
+          <div class="project-limits"><span>حداکثر ۲۵۰ فایل</span><span>حداکثر ۲۴ مگابایت</span><span>ZIP بدون رمز</span></div>
         </article>
       </section>
       <div id="statusMessage" class="status-message" role="status" aria-live="polite">آماده‌سازی برنامه…</div>
       <section class="notice-panel">
         <div class="notice-icon">i</div>
-        <div><strong>دربارهٔ دقت تبدیل</strong><p>بستهٔ فعلی یک موتور آغازین برای الگوهای رایج Java و Kotlin است، نه جایگزین کامپایلر رسمی. ساختارهای پیچیده، کتابخانه‌ها، فریم‌ورک‌ها، nullability، generics و تنظیمات Build ممکن است به اصلاح دستی نیاز داشته باشند. قبل از استفادهٔ واقعی، پروژهٔ خروجی را با ابزارهای رسمی زبان مقصد بررسی و کامپایل کن.</p></div>
+        <div><strong>دربارهٔ پشتیبانی و دقت تبدیل</strong><p>در حال حاضر فقط موتور آغازین Java ↔ Kotlin در فهرست فعال است؛ این موتور تبدیل کامپایلری کامل نیست و ممکن است به بازبینی دستی نیاز داشته باشد. زبان‌های دیگر تا زمانی که بستهٔ واقعی و آزمایش‌شدهٔ آن‌ها منتشر نشود، در منو ظاهر نمی‌شوند. هیچ ابزار تبدیل کدی نمی‌تواند بدون موتور اختصاصی، همهٔ زبان‌ها و همهٔ پروژه‌ها را با تضمین برابری رفتار تبدیل کند.</p></div>
       </section>
-      <footer class="footer"><span>CODE TRANSLATOR</span><span>Offline-ready · Extensible engine packs · Browser-side processing</span></footer>
+      <footer class="footer"><span>CODE TRANSLATOR</span><span>Downloadable engine packs · Offline-ready · Browser-side processing</span></footer>
     </main>
   </div>
+
+  <dialog id="languageStoreDialog" class="language-store-dialog" aria-labelledby="storeTitle">
+    <div class="store-dialog-inner">
+      <header class="store-dialog-header">
+        <div>
+          <span class="panel-kicker">LANGUAGE PACKS</span>
+          <h2 id="storeTitle">دانلود زبان‌ها</h2>
+          <p>بستهٔ زبان را انتخاب کن؛ یک‌بار دریافت می‌شود و روی همین مرورگر می‌ماند.</p>
+        </div>
+        <button id="closeLanguageStoreButton" class="store-close-button" type="button" aria-label="بستن پنجره">×</button>
+      </header>
+      <div class="store-toolbar">
+        <input id="storeSearch" type="search" placeholder="جست‌وجوی زبان یا بسته…" autocomplete="off">
+        <span id="storeSummary">در حال بارگذاری فهرست بسته‌ها…</span>
+      </div>
+      <div id="storeEngineList" class="store-engine-list">
+        <div class="store-empty">در حال بارگذاری فهرست بسته‌ها…</div>
+      </div>
+      <div id="storeNotice" class="store-notice">بسته‌های نصب‌شده روی همین مرورگر قابل استفاده‌اند. برای دریافت یا به‌روزرسانی، اتصال اینترنت لازم است.</div>
+    </div>
+  </dialog>
+
   <script type="module" src="./app.js"></script>
 </body>
 </html>
