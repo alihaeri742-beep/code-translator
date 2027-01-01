@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "manifestVersion": "1.0.0",
+  "languages": {
+    "java": { "name": "Java", "extension": ".java", "direction": "jvm" },
+    "kotlin": { "name": "Kotlin", "extension": ".kt", "direction": "jvm" }
+  },
+  "engines": [
+    {
+      "id": "java-kotlin",
+      "name": "Java ↔ Kotlin Starter Engine",
+      "version": "1.0.0",
+      "file": "./engines/java-kotlin.engine.js",
+      "size": 9083,
+      "sha256": "1526329da1623c15965058aca5fc3b43d33fa91af8a5aaaf8a625af9a23e6ea7",
+      "languages": ["java", "kotlin"],
+      "description": "موتور آغازین و آفلاین برای تبدیل الگوهای رایج Java و Kotlin؛ تبدیل کامل کامپایلری ارائه نمی‌کند.",
+      "minimumAppVersion": "1.0.0"
+    }
+  ]
+}
