@@ -85,7 +85,7 @@ function currentPairText(pack) {
 }
 function renderPacks() {
   if (!manifest) return;
-  el.engines.replaceChildren();
+  if (el.engines) el.engines.replaceChildren();
   manifest.engines.forEach(pack => {
     const state = states[pack.id] || {};
     const row = document.createElement('div');
@@ -101,13 +101,13 @@ function renderPacks() {
     tag.className = 'pack-badge ' + (state.installed ? 'installed' : 'not-installed');
     tag.textContent = state.installed ? (state.updateAvailable ? 'به‌روزرسانی موجود' : 'نصب‌شده') : 'دریافت‌نشده';
     row.append(main, tag);
-    el.engines.append(row);
+    el.engines?.append(row);
   });
 
   if (el.source.value === 'auto') {
     el.packStatus.textContent = 'مبدأ پس از بررسی کد تشخیص داده می‌شود؛ بستهٔ درست از فهرست زبان‌ها انتخاب خواهد شد.';
     el.packVersion.textContent = 'برای دریافت، مدیریت زبان‌ها را باز کن.';
-    el.install.textContent = 'بازکردن مدیریت زبان‌ها';
+    if (el.install) el.install.textContent = 'بازکردن مدیریت زبان‌ها';
     return;
   }
   const pack = findPack(el.source.value, el.target.value);
